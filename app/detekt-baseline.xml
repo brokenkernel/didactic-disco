@@ -4,6 +4,6 @@
   <CurrentIssues>
     <ID>BracesOnWhenStatements:Theme.kt:when</ID>
     <ID>InvalidPackageDeclaration:ApplicationDropdownMenu.kt:package com.brokenkernel.improvtools.application.presentation.view</ID>
-    <ID>MatchingDeclarationName:AppInfoNavigation.kt:LibrariesScreenNavgiationKey : DidacticDiscoRoute</ID>
+    <ID>UseLet:NavigableScreens.kt:NavigableScreens$if (iconDrawable != null) { ImageVector.vectorResource(iconDrawable) } else { null }</ID>
   </CurrentIssues>
 </SmellBaseline>

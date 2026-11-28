@@ -1,8 +1,13 @@
 package com.brokenkernel.didacticdisco.navigation
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import com.brokenkernel.didacticdisco.R
-import com.brokenkernel.didacticdisco.appinfo.LibrariesScreenNavgiationKey
+import com.brokenkernel.didacticdisco.appinfo.LibrariesScreenNavigationKey
+import com.brokenkernel.didacticdisco.appinfo.SettingsScreenNavigationKey
 import com.brokenkernel.didacticdisco.coreinfra.DidacticDiscoRoute
 import com.brokenkernel.didacticdisco.debug.api.DebugScreenNavgiationKey
 import com.brokenkernel.didacticdisco.homescreen.api.HomeScreenNavgiationKey
@@ -10,7 +15,7 @@ import com.brokenkernel.didacticdisco.homescreen.api.HomeScreenNavgiationKey
 internal enum class NavigableScreens(
     @param:StringRes @field:StringRes internal val titleResource: Int,
     @param:StringRes @field:StringRes internal val contentDescription: Int,
-//    @param:DrawableRes @field:DrawableRes private val iconDrawable: Int,
+    @param:DrawableRes @field:DrawableRes private val iconDrawable: Int? = null,
     /**
      * Low is first. High is last. null isn't shown.
      */
@@ -41,11 +46,23 @@ internal enum class NavigableScreens(
 //        iconDrawable = R.drawable.copyright_24dp_1f1f1f_fill0_wght400_grad0_opsz24,
         navigationBarNavigationWeight = null,
         additionalMenuNavigationWeight = 200,
-        matchingRoute = LibrariesScreenNavgiationKey,
+        matchingRoute = LibrariesScreenNavigationKey,
     ),
+    SettingsScreen(
+        titleResource = R.string.settings,
+        contentDescription = R.string.go_to_settings,
+        iconDrawable = R.drawable.settings_24dp_1f1f1f_fill0_wght400_grad0_opsz24,
+        navigationBarNavigationWeight = null,
+        additionalMenuNavigationWeight = 50,
+        matchingRoute = SettingsScreenNavigationKey,
+    ),
+    ;
 
-//    @Composable
-//    internal fun icon(): ImageVector {
-//        return ImageVector.vectorResource(iconDrawable)
-//    }
+    @Composable
+    internal fun icon(): ImageVector? =
+        if (iconDrawable != null) {
+            ImageVector.vectorResource(iconDrawable)
+        } else {
+            null
+        }
 }

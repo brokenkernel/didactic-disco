@@ -3,6 +3,7 @@ package com.brokenkernel.improvtools.application.presentation.view
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -36,12 +37,15 @@ internal fun ApplicationDropdownMenu(
                         goTo(it.matchingRoute)
                         onDismissRequest()
                     },
-//                    leadingIcon = {
-//                        Icon(
-//                            imageVector = it.icon(),
-//                            contentDescription = stringResource(it.contentDescription),
-//                        )
-//                    },
+                    leadingIcon = {
+                        val icon = it.icon()
+                        if (icon != null) {
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = stringResource(it.contentDescription),
+                            )
+                        }
+                    },
                 )
             }
         }
