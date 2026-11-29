@@ -4,7 +4,7 @@ import android.app.Application
 import android.os.Build
 import android.os.StrictMode
 
-public class DidadticDiscoApplication : Application() {
+public class DidacticDiscoApplication : Application() {
     override fun onCreate() {
         super.onCreate()
 
