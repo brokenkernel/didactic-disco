@@ -10,4 +10,6 @@
     <string name="go_to_libraries_information">Go to Licences</string>
     <string name="settings">Settings</string>
     <string name="go_to_settings">Go to Settings</string>
+    <string name="spectrogram">Spectrogram</string>
+    <string name="go_to_spectrogram">Go to spectrogram</string>
 </resources>
