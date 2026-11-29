@@ -63,7 +63,7 @@ internal enum class NavigableScreens(
         navigationBarNavigationWeight = 200,
         additionalMenuNavigationWeight = null,
         matchingRoute = SpectrogramScreenNavgiationKey,
-    )
+    ),
     ;
 
     @Composable

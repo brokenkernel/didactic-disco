@@ -4,6 +4,7 @@ import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -89,10 +90,13 @@ internal fun DidacticDiscoScaffold(modifier: Modifier = Modifier) {
                             navigator.goTo(it.matchingRoute)
                         },
                         icon = {
-//                            Icon(
-//                                imageVector = it.icon(),
-//                                contentDescription = stringResource(it.contentDescription),
-//                            )
+                            val icon = it.icon()
+                            if (icon != null) {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = stringResource(it.contentDescription),
+                                )
+                            }
                         },
                         label = { Text(stringResource(it.titleResource)) },
                     )
