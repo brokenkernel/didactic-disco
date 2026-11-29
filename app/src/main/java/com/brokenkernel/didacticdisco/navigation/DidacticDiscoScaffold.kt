@@ -53,7 +53,7 @@ internal fun DidacticDiscoScaffold(modifier: Modifier = Modifier) {
                         titleContentColor = MaterialTheme.colorScheme.primary,
                     ),
                 title = {
-                    // TODO
+                    Text(stringResource(NavigableScreens.byRoute(navigator.current()).titleResource))
                 },
                 actions = {
                     var isDropdownMenuExpanded: Boolean by remember { mutableStateOf(false) }

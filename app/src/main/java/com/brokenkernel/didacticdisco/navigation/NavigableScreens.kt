@@ -73,4 +73,11 @@ internal enum class NavigableScreens(
         } else {
             null
         }
+
+    companion object {
+        fun byRoute(route: DidacticDiscoRoute): NavigableScreens {
+            // There isn't really a better way to assert that every route has a matching screen
+            return NavigableScreens.entries.find { it.matchingRoute == route }!!
+        }
+    }
 }
