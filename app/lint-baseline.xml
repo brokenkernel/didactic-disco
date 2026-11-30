@@ -24,50 +24,6 @@
     </issue>
 
     <issue
-        id="GradleDependency"
-        message="A newer version of io.nlopez.compose.rules:detekt than 0.6.8 is available: 0.6.10"
-        errorLine1="composeDetektRulesVersion = &quot;0.6.8&quot;"
-        errorLine2="                            ~~~~~~~">
-        <location
-            file="../gradle/libs.versions.toml"
-            line="20"
-            column="29"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        message="A newer version of io.nlopez.compose.rules:ktlint than 0.6.9 is available: 0.6.10"
-        errorLine1="ktlintComposeVersion = &quot;0.6.9&quot;"
-        errorLine2="                       ~~~~~~~">
-        <location
-            file="../gradle/libs.versions.toml"
-            line="61"
-            column="24"/>
-    </issue>
-
-    <issue
-        id="NewerVersionAvailable"
-        message="A newer version of dev.detekt than 2.0.0-alpha.6 is available: 2.0.0-alpha.7"
-        errorLine1="detektVersion = &quot;2.0.0-alpha.6&quot;"
-        errorLine2="                ~~~~~~~~~~~~~~~">
-        <location
-            file="../gradle/libs.versions.toml"
-            line="26"
-            column="17"/>
-    </issue>
-
-    <issue
-        id="NewerVersionAvailable"
-        message="A newer version of dev.detekt:detekt-rules-libraries than 2.0.0-alpha.6 is available: 2.0.0-alpha.7"
-        errorLine1="detektVersion = &quot;2.0.0-alpha.6&quot;"
-        errorLine2="                ~~~~~~~~~~~~~~~">
-        <location
-            file="../gradle/libs.versions.toml"
-            line="26"
-            column="17"/>
-    </issue>
-
-    <issue
         id="UnusedResources"
         message="The resource `R.string.about_buildconfig_buildtype` appears to be unused"
         errorLine1="    &lt;string name=&quot;about_buildconfig_buildtype&quot;>&amp;lt;b>BuildConfig Build Type:&amp;lt;/b> %1$s&lt;/string>"

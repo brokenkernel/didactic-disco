@@ -9,6 +9,5 @@
     <ID>MultilineRawStringIndentation:DetailedDebugTab.kt:"""|&lt;b>ScreenRound=&lt;/b>${localConfig.isScreenRound} |&lt;b>uiMode=&lt;/b>${localConfig.uiMode} |&lt;b>Touchscreen=&lt;/b>${localConfig.touchscreen} |&lt;b>smallestScreenWidthDp=&lt;/b>${localConfig.smallestScreenWidthDp} |&lt;b>layoutDirection=&lt;/b>${localConfig.layoutDirection} |&lt;b>layoutDirection=&lt;/b>${localConfig.layoutDirection} |&lt;br> """</ID>
     <ID>StringLiteralDuplication:DetailedDebugTab.kt:"&lt;br/>"</ID>
     <ID>TrimMultilineRawString:DetailedDebugTab.kt:"""|&lt;b>DensityDPI=&lt;/b>${localConfig.densityDpi} |&lt;b>NavigationHidden=&lt;/b>${localConfig.navigationHidden} |&lt;b>Orientation=&lt;/b>${localConfig.orientation} |&lt;b>ScreenLayout=&lt;/b>${localConfig.screenLayout}"""</ID>
-    <ID>UnusedParameter:NavigationImplementations.kt:onGoTo: (DidacticDiscoRoute) -> Unit</ID>
   </CurrentIssues>
 </SmellBaseline>
