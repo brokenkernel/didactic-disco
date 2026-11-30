@@ -11,7 +11,8 @@ import com.brokenkernel.didacticdisco.appinfo.SettingsScreenNavigationKey
 import com.brokenkernel.didacticdisco.coreinfra.DidacticDiscoRoute
 import com.brokenkernel.didacticdisco.debug.api.DebugScreenNavgiationKey
 import com.brokenkernel.didacticdisco.homescreen.api.HomeScreenNavgiationKey
-import com.brokenkernel.didacticdisco.spectrogram.api.SpectrogramScreenNavgiationKey
+import com.brokenkernel.didacticdisco.recorder.api.RecorderScreenNavigationKey
+import com.brokenkernel.didacticdisco.spectrogram.api.SpectrogramScreenNavigationKey
 
 internal enum class NavigableScreens(
     @param:StringRes @field:StringRes internal val titleResource: Int,
@@ -62,7 +63,14 @@ internal enum class NavigableScreens(
         contentDescription = R.string.go_to_spectrogram,
         navigationBarNavigationWeight = 200,
         additionalMenuNavigationWeight = null,
-        matchingRoute = SpectrogramScreenNavgiationKey,
+        matchingRoute = SpectrogramScreenNavigationKey,
+    ),
+    RecorderScreen(
+        titleResource = R.string.recorder,
+        contentDescription = R.string.go_to_recorder,
+        navigationBarNavigationWeight = 200,
+        additionalMenuNavigationWeight = null,
+        matchingRoute = RecorderScreenNavigationKey,
     ),
     ;
 

@@ -109,6 +109,8 @@ dependencies {
     implementation(projects.features.debug.impl)
     implementation(projects.features.homescreen.api)
     implementation(projects.features.homescreen.impl)
+    implementation(projects.features.recorder.api)
+    implementation(projects.features.recorder.impl)
     implementation(projects.features.spectrogram.api)
     implementation(projects.features.spectrogram.impl)
     implementation(libs.aboutlibraries.compose.m3)

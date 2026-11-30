@@ -12,4 +12,6 @@
     <string name="go_to_settings">Go to Settings</string>
     <string name="spectrogram">Spectrogram</string>
     <string name="go_to_spectrogram">Go to spectrogram</string>
+    <string name="recorder">Recorder</string>
+    <string name="go_to_recorder">Go to recorder</string>
 </resources>

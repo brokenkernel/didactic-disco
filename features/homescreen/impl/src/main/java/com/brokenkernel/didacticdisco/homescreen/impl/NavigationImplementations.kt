@@ -7,7 +7,7 @@ import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation3.runtime.EntryProviderScope
 import com.brokenkernel.didacticdisco.coreinfra.DidacticDiscoRoute
 import com.brokenkernel.didacticdisco.homescreen.api.HomeScreenNavgiationKey
-import com.brokenkernel.didacticdisco.spectrogram.api.SpectrogramScreenNavgiationKey
+import com.brokenkernel.didacticdisco.spectrogram.api.SpectrogramScreenNavigationKey
 
 public fun EntryProviderScope<DidacticDiscoRoute>.homeScreenEntryBuilder(onGoTo: (DidacticDiscoRoute) -> Unit) {
     entry<HomeScreenNavgiationKey> {
@@ -16,7 +16,7 @@ public fun EntryProviderScope<DidacticDiscoRoute>.homeScreenEntryBuilder(onGoTo:
             Button(
                 onClick =
                     dropUnlessResumed {
-                        onGoTo(SpectrogramScreenNavgiationKey)
+                        onGoTo(SpectrogramScreenNavigationKey)
                     },
             ) {
                 Text("Go To Spectrogram Screen")
