@@ -19,11 +19,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.brokenkernel.didacticdisco.recorder.impl.R
+import com.brokenkernel.didacticdisco.recorder.impl.presentation.viewmodel.RecorderTabViewModel
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
-import java.io.File
 import java.io.FileOutputStream
 
 private fun createRecorder(context: Context): MediaRecorder {
@@ -39,7 +40,7 @@ private fun createRecorder(context: Context): MediaRecorder {
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
-internal fun RecorderTab() {
+internal fun RecorderTab(viewmodel: RecorderTabViewModel = viewModel()) {
     val audioRecordPermissionState =
         rememberPermissionState(
             Manifest.permission.RECORD_AUDIO,
@@ -52,8 +53,7 @@ internal fun RecorderTab() {
     recorder.setOnErrorListener { recorder, what, extra ->
         errors += "$recorder // $what // $extra"
     }
-    val cacheDir: File? = context.cacheDir
-    val outputFile = File.createTempFile("recorder", ".mp4", cacheDir)
+    val outputFile = viewmodel.createOrGetTempFile(context)
     val fos = FileOutputStream(outputFile)
     var isRecording by remember { mutableStateOf(false) }
     Column {
@@ -113,6 +113,10 @@ internal fun RecorderTab() {
             Text(stringResource(R.string.play))
         }
         HorizontalDivider()
+        Card {
+            Text("File")
+            Text(text = outputFile.toString())
+        }
         Card(modifier = Modifier.verticalScroll(rememberScrollState())) {
             Text(text = errors)
         }

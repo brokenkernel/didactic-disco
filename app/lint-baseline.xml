@@ -19,7 +19,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/brokenkernel/didacticdisco/recorder/impl/presentation/view/RecorderTab.kt"
-            line="35"
+            line="36"
             column="13"/>
     </issue>
 

@@ -28,7 +28,6 @@ android {
 }
 
 dependencies {
-
     api(projects.features.recorder.api)
     api(libs.androidx.compose.runtime.android)
     api(libs.androidx.foundation.layout)
@@ -43,6 +42,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.text)
     implementation(libs.androidx.foundation)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
 
     runtimeOnly(libs.kotlinx.coroutines.android)
 
