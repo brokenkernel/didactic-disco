@@ -32,6 +32,7 @@ import com.brokenkernel.didacticdisco.appinfo.appInfoScreensEntryBuilder
 import com.brokenkernel.didacticdisco.components.SimpleIconButton
 import com.brokenkernel.didacticdisco.debug.impl.debugScreenEntryBuilder
 import com.brokenkernel.didacticdisco.homescreen.impl.homeScreenEntryBuilder
+import com.brokenkernel.didacticdisco.recorder.impl.recorderEntryBuilder
 import com.brokenkernel.didacticdisco.spectrogram.impl.spectrogramEntryBuilder
 import com.brokenkernel.improvtools.application.presentation.view.ApplicationDropdownMenu
 
@@ -126,6 +127,7 @@ internal fun DidacticDiscoScaffold(modifier: Modifier = Modifier) {
                                 repositoryURL = "https://github.com/brokenkernel/didactic-disco",
                             )
                             appInfoScreensEntryBuilder()
+                            recorderEntryBuilder()
                         },
                     sharedTransitionScope = this,
                     modifier = Modifier.padding(innerPadding),

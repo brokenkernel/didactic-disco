@@ -1,5 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues/>
+  <CurrentIssues>
+    <ID>ModifierMissing:RecorderTab.kt:@OptIn(ExperimentalPermissionsApi::class) @Composable internal fun RecorderTab</ID>
+  </CurrentIssues>
 </SmellBaseline>

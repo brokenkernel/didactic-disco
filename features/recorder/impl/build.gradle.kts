@@ -31,15 +31,17 @@ dependencies {
     api(projects.coreinfra)
     api(projects.features.recorder.api)
     api(libs.androidx.compose.runtime.android)
+    api(libs.androidx.foundation.layout)
     api(libs.androidx.navigation3.runtime)
 
     implementation(enforcedPlatform(libs.androidx.compose.bom))
     implementation(enforcedPlatform(libs.kotlin.bom))
+    implementation(libs.accompanist.permissions)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.text)
     implementation(libs.androidx.foundation)
-    implementation(libs.androidx.foundation.layout)
 
     runtimeOnly(libs.kotlinx.coroutines.android)
 

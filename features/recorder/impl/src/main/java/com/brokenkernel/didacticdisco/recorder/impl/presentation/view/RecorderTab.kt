@@ -1,0 +1,103 @@
+package com.brokenkernel.didacticdisco.recorder.impl.presentation.view
+
+import android.Manifest
+import android.content.Context
+import android.media.MediaRecorder
+import android.os.Build
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.brokenkernel.didacticdisco.recorder.impl.R
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.isGranted
+import com.google.accompanist.permissions.rememberPermissionState
+import java.io.File
+
+private fun createRecorder(context: Context): MediaRecorder {
+    val recorder =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            MediaRecorder(context)
+        } else {
+            @Suppress("DEPRECATION")
+            MediaRecorder()
+        }
+    return recorder
+}
+
+@OptIn(ExperimentalPermissionsApi::class)
+@Composable
+internal fun RecorderTab() {
+    val audioRecordPermissionState =
+        rememberPermissionState(
+            Manifest.permission.RECORD_AUDIO,
+        )
+    val context = LocalContext.current
+    val recorder = createRecorder(context)
+    val cacheDir: File? = context.cacheDir
+    val outputFile = File.createTempFile("recorder", ".mp4", cacheDir)
+    var isRecording by remember { mutableStateOf(false) }
+    Column {
+        when {
+            !audioRecordPermissionState.status.isGranted -> {
+                Button(
+                    onClick = {
+                        audioRecordPermissionState.launchPermissionRequest()
+                    },
+                ) {
+                    Text(stringResource(R.string.request_permission_to_record))
+                }
+            }
+
+            isRecording -> {
+                Button(
+                    onClick = {
+                        recorder.apply {
+                            stop()
+                            reset()
+                            isRecording = false
+                        }
+                    },
+                ) {
+                    Text(stringResource(R.string.stop_recording))
+                }
+            }
+
+            !isRecording -> {
+                Button(
+                    onClick = {
+                        recorder.apply {
+                            recorder.apply {
+                                setAudioSource(MediaRecorder.AudioSource.MIC)
+                                setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+                                setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                            }
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                setOutputFile(outputFile)
+                            } else {
+                                setOutputFile(outputFile.name)
+                            }
+                            prepare()
+                            start()
+                            isRecording = true
+                        }
+                    },
+                ) {
+                    Text(stringResource(R.string.record))
+                }
+            }
+        }
+
+        Button(
+            onClick = {},
+        ) {
+            Text(stringResource(R.string.play))
+        }
+    }
+}

@@ -13,6 +13,17 @@
     </issue>
 
     <issue
+        id="DeprecatedCall"
+        message="android.media.MediaRecorder.MediaRecorder is deprecated; consider using an alternative."
+        errorLine1="            MediaRecorder()"
+        errorLine2="            ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/brokenkernel/didacticdisco/recorder/impl/presentation/view/RecorderTab.kt"
+            line="29"
+            column="13"/>
+    </issue>
+
+    <issue
         id="NewerVersionAvailable"
         message="A newer version of dev.detekt than 2.0.0-alpha.6 is available: 2.0.0-alpha.7"
         errorLine1="detektVersion = &quot;2.0.0-alpha.6&quot;"
