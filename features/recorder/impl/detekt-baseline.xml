@@ -3,5 +3,6 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>ModifierMissing:RecorderTab.kt:@OptIn(ExperimentalPermissionsApi::class) @Composable internal fun RecorderTab</ID>
+    <ID>TooGenericExceptionCaught:RecorderTab.kt:e: Exception</ID>
   </CurrentIssues>
 </SmellBaseline>

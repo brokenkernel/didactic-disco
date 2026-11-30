@@ -28,7 +28,7 @@ android {
 }
 
 dependencies {
-    api(projects.coreinfra)
+
     api(projects.features.recorder.api)
     api(libs.androidx.compose.runtime.android)
     api(libs.androidx.foundation.layout)
@@ -36,6 +36,7 @@ dependencies {
 
     implementation(enforcedPlatform(libs.androidx.compose.bom))
     implementation(enforcedPlatform(libs.kotlin.bom))
+    implementation(projects.coreinfra)
     implementation(libs.accompanist.permissions)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)

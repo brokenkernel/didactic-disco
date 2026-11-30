@@ -19,8 +19,30 @@
         errorLine2="            ~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/com/brokenkernel/didacticdisco/recorder/impl/presentation/view/RecorderTab.kt"
-            line="29"
+            line="35"
             column="13"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of io.nlopez.compose.rules:detekt than 0.6.8 is available: 0.6.10"
+        errorLine1="composeDetektRulesVersion = &quot;0.6.8&quot;"
+        errorLine2="                            ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="20"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of io.nlopez.compose.rules:ktlint than 0.6.9 is available: 0.6.10"
+        errorLine1="ktlintComposeVersion = &quot;0.6.9&quot;"
+        errorLine2="                       ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="61"
+            column="24"/>
     </issue>
 
     <issue
