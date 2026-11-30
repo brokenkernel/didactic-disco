@@ -157,8 +157,7 @@ dependencies {
     androidTestRuntimeOnly(libs.kotlinx.coroutines.test)
     androidTestRuntimeOnly(libs.leakcanary.android.instrumentation)
 
-    detektPlugins(libs.composeDetektRules)
-    detektPlugins(libs.detektRulesLibraries)
+    detektPlugins(libs.bundles.detektLintPlugins)
 
     ktlintRuleset(libs.ktlintCompose)
 

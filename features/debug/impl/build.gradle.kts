@@ -58,8 +58,7 @@ dependencies {
     androidTestRuntimeOnly(libs.androidx.loader)
     androidTestRuntimeOnly(libs.androidx.runner)
 
-    detektPlugins(libs.composeDetektRules)
-    detektPlugins(libs.detektRulesLibraries)
+    detektPlugins(libs.bundles.detektLintPlugins)
 
     ktlintRuleset(libs.ktlintCompose)
 
