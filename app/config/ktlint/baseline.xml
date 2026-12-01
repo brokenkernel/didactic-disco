@@ -10,7 +10,7 @@
         <error line="40" column="14" source="standard:function-naming" />
     </file>
     <file name="src/main/java/com/brokenkernel/didacticdisco/settings/SettingsTab.kt">
-        <error line="9" column="14" source="standard:function-naming" />
+        <error line="13" column="14" source="standard:function-naming" />
     </file>
     <file name="src/main/java/com/brokenkernel/didacticdisco/ui/theme/Theme.kt">
         <error line="37" column="14" source="standard:function-naming" />

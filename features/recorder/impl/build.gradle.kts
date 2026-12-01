@@ -28,19 +28,23 @@ android {
 }
 
 dependencies {
+    api(projects.coreinfra)
     api(projects.features.recorder.api)
     api(libs.androidx.compose.runtime.android)
+    api(libs.androidx.compose.ui)
     api(libs.androidx.foundation.layout)
+    api(libs.androidx.lifecycle.viewmodel)
     api(libs.androidx.navigation3.runtime)
+    api(libs.kotlinx.coroutines.core)
 
     implementation(enforcedPlatform(libs.androidx.compose.bom))
     implementation(enforcedPlatform(libs.kotlin.bom))
-    implementation(projects.coreinfra)
     implementation(libs.accompanist.permissions)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.text)
+    implementation(libs.androidx.datastore.core)
+    implementation(libs.androidx.datastore.preferences.core)
     implementation(libs.androidx.foundation)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
 

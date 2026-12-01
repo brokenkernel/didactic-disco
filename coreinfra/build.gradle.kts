@@ -28,9 +28,14 @@ android {
 }
 
 dependencies {
+    api(libs.androidx.datastore.core)
+    api(libs.androidx.datastore.preferences.core)
+
     implementation(enforcedPlatform(libs.androidx.compose.bom))
     implementation(enforcedPlatform(libs.kotlin.bom))
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.runtime)
+    implementation(libs.kotlinx.coroutines.core)
 
     runtimeOnly(libs.kotlinx.coroutines.android)
 

@@ -1,4 +1,4 @@
-package com.brokenkernel.didacticdisco.recorder.impl.presentation.viewmodel
+package com.brokenkernel.didacticdisco.recorder.impl.presentation.truerecorder
 
 import android.content.Context
 import androidx.lifecycle.ViewModel

@@ -7,8 +7,8 @@
         errorLine1="            MediaRecorder()"
         errorLine2="            ~~~~~~~~~~~~~~~">
         <location
-            file="src/main/java/com/brokenkernel/didacticdisco/recorder/impl/presentation/view/RecorderTab.kt"
-            line="36"
+            file="src/main/java/com/brokenkernel/didacticdisco/recorder/impl/presentation/truerecorder/RecorderTab.kt"
+            line="35"
             column="13"/>
     </issue>
 

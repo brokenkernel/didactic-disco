@@ -1,4 +1,4 @@
-package com.brokenkernel.didacticdisco.recorder.impl.presentation.view
+package com.brokenkernel.didacticdisco.recorder.impl.presentation.truerecorder
 
 import android.Manifest
 import android.content.Context
@@ -21,7 +21,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.brokenkernel.didacticdisco.recorder.impl.R
-import com.brokenkernel.didacticdisco.recorder.impl.presentation.viewmodel.RecorderTabViewModel
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
