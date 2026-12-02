@@ -173,6 +173,7 @@ composeCompiler {
 kotlin {
     compilerOptions {
         allWarningsAsErrors = true
+        extraWarnings = true
     }
     explicitApi()
 }

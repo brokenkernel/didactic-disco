@@ -94,7 +94,7 @@ internal fun RecorderTab(viewmodel: RecorderTabViewModel = viewModel()) {
                             try {
                                 prepare()
                             } catch (e: Exception) {
-                                errors += "${e.stackTraceToString()}"
+                                errors += e.stackTraceToString()
                             }
                             start()
                             isRecording = true
