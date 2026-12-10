@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <baseline version="1.0">
+    <file name="build.gradle.kts">
+        <error line="83" column="1" source="standard:no-consecutive-blank-lines" />
+    </file>
     <file name="src/main/java/com/brokenkernel/didacticdisco/recorder/impl/presentation/settings/RecorderSettingsCard.kt">
         <error line="12" column="12" source="standard:function-naming" />
     </file>

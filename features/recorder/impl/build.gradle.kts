@@ -75,3 +75,7 @@ kotlin {
     }
     explicitApi()
 }
+
+ktlint {
+    version.set("2.0.0")
+}
