@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>BracesOnWhenStatements:Theme.kt:when</ID>
     <ID>InvalidPackageDeclaration:ApplicationDropdownMenu.kt:package com.brokenkernel.improvtools.application.presentation.view</ID>
     <ID>UseLet:NavigableScreens.kt:NavigableScreens$if (iconDrawable != null) { ImageVector.vectorResource(iconDrawable) } else { null }</ID>
   </CurrentIssues>
