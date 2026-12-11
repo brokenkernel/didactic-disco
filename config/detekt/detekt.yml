@@ -700,6 +700,8 @@ style:
     active: true
   RedundantExplicitType:
     active: true
+  RedundantExplicitOperatorCall:
+    active: true
   RedundantVisibilityModifier:
     active: false
   ReturnCount:
