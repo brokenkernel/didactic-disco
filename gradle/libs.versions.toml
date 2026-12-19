@@ -1,7 +1,7 @@
 [versions]
 aboutLibraries = "15.3.0"
 accompanistPermissions = "0.37.3"
-activityCompose = "1.13.0"
+activityCompose = "1.13.1"
 agp = "9.5.3"
 androidDocumentationPlugin = "2.3.1"
 androidSecurirtyLint = "1.0.4"
