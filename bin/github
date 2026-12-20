@@ -1,0 +1,2 @@
+#!/usr/bin/env zsh
+zizmor --gh-token "$(gh auth token)" --strict-collection --persona=pedantic --render-links=auto --show-audit-urls=auto "$@" .github
