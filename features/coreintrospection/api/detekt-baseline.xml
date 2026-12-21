@@ -2,6 +2,7 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
+    <ID>MatchingDeclarationName:IntrospectionScreenNavigationKey.kt:BuildInfoScreenNavigationKey : DidacticDiscoRoute</ID>
     <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
   </CurrentIssues>
 </SmellBaseline>

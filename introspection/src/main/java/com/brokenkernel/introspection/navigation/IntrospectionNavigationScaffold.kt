@@ -1,0 +1,118 @@
+package com.brokenkernel.introspection.navigation
+
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.runtime.result.rememberResultEventBus
+import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
+import com.brokenkernel.didacticdisco.coreintrospection.impl.introspectioknScreensEntryBuilder
+import com.brokenkernel.introspection.aboutapp.appInfoScreensEntryBuilder
+
+@Composable
+internal fun IntrospectionScaffold(modifier: Modifier = Modifier) {
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    val navigator = IntrospectionNavigator.Factory.create()
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState)
+        },
+        topBar = {
+            CenterAlignedTopAppBar(
+                colors =
+                    TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        titleContentColor = MaterialTheme.colorScheme.primary,
+                    ),
+                title = {
+                    Text(stringResource(NavigableScreens.byRoute(navigator.current()).titleResource))
+                },
+                actions = {
+//                    var isDropdownMenuExpanded: Boolean by remember { mutableStateOf(false) }
+//                    SimpleIconButton(
+//                        onClick = { isDropdownMenuExpanded = !isDropdownMenuExpanded },
+//                        icon =
+//                            ImageVector.vectorResource(
+//                                R.drawable.more_vert_24dp_1f1f1f_fill0_wght400_grad0_opsz24,
+//                            ),
+//                        contentDescription = stringResource(R.string.navigation_open_screen_specific_menu),
+//                    )
+//                    ApplicationDropdownMenu(
+//                        isDropdownMenuExpanded,
+//                        onDismissRequest = { isDropdownMenuExpanded = false },
+//                        goTo = navigator::goTo,
+//                    )
+                },
+            )
+        },
+    ) { innerPadding ->
+
+        val allDestinations: List<NavigableScreens> =
+            NavigableScreens
+                .entries
+                .filter { it.navigationBarNavigationWeight != null }
+                .sortedBy { it.navigationBarNavigationWeight }
+
+        NavigationSuiteScaffold(
+            navigationSuiteItems = {
+                allDestinations.forEach {
+                    item(
+                        selected = it.matchingRoute == navigator.current(),
+                        onClick = {
+                            navigator.goTo(it.matchingRoute)
+                        },
+                        icon = {
+                            val icon = it.icon()
+                            if (icon != null) {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = stringResource(it.contentDescription),
+                                )
+                            }
+                        },
+                        label = { Text(stringResource(it.titleResource)) },
+                    )
+                }
+            },
+        ) {
+            SharedTransitionLayout {
+                val resultEventBus = rememberResultEventBus()
+                NavDisplay(
+                    backStack = navigator.backstack,
+                    onBack = { navigator.goBack() },
+                    entryDecorators =
+                        listOf(
+                            rememberSaveableStateHolderNavEntryDecorator(),
+                            rememberViewModelStoreNavEntryDecorator(),
+                            rememberResultEventBusNavEntryDecorator(resultEventBus = resultEventBus),
+                        ),
+                    entryProvider =
+                        entryProvider {
+                            introspectioknScreensEntryBuilder()
+                            appInfoScreensEntryBuilder()
+                        },
+                    sharedTransitionScope = this,
+                    modifier = Modifier.padding(innerPadding),
+                )
+            }
+        }
+    }
+}

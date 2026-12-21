@@ -12,6 +12,7 @@ plugins {
     alias(libs.plugins.sortDependencies)
     alias(libs.plugins.ktlint)
     alias(libs.plugins.aboutLibrariesAndroid)
+    alias(libs.plugins.kotlin.parcelize)
 }
 
 val keystoreProperties: Properties = Properties()
@@ -122,6 +123,8 @@ kotlin {
 dependencies {
     implementation(enforcedPlatform(libs.androidx.compose.bom))
     implementation(enforcedPlatform(libs.kotlin.bom))
+    implementation(projects.components)
+    implementation(projects.coreinfra)
     implementation(projects.features.coreintrospection.impl)
     implementation(kotlin("reflect"))
     implementation(libs.aboutlibraries.compose.m3)
@@ -129,10 +132,17 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
+    implementation(libs.androidx.compose.runtime.lint)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.core)
+    implementation(libs.androidx.lifecycle.viewmodel)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
     implementation(libs.androidx.material3.adaptive)
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.kotlin.parcelize.runtime)
 
     testImplementation(libs.junit)
 

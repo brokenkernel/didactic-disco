@@ -9,7 +9,7 @@ import com.brokenkernel.didacticdisco.R
 import com.brokenkernel.didacticdisco.appinfo.LibrariesScreenNavigationKey
 import com.brokenkernel.didacticdisco.appinfo.SettingsScreenNavigationKey
 import com.brokenkernel.didacticdisco.coreinfra.DidacticDiscoRoute
-import com.brokenkernel.didacticdisco.debug.api.DebugScreenNavgiationKey
+import com.brokenkernel.didacticdisco.debug.api.DebugScreenNavigationKey
 import com.brokenkernel.didacticdisco.homescreen.api.HomeScreenNavgiationKey
 import com.brokenkernel.didacticdisco.recorder.api.RecorderScreenNavigationKey
 import com.brokenkernel.didacticdisco.spectrogram.api.SpectrogramScreenNavigationKey
@@ -40,7 +40,7 @@ internal enum class NavigableScreens(
         contentDescription = R.string.navigation_screen_debug_screen,
         navigationBarNavigationWeight = null,
         additionalMenuNavigationWeight = 100,
-        matchingRoute = DebugScreenNavgiationKey,
+        matchingRoute = DebugScreenNavigationKey,
     ),
     LibrariesScreen(
         titleResource = R.string.navigation_libraries_information,

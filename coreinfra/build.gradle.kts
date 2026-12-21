@@ -33,8 +33,8 @@ dependencies {
 
     implementation(enforcedPlatform(libs.androidx.compose.bom))
     implementation(enforcedPlatform(libs.kotlin.bom))
+    implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.datastore.preferences)
-    implementation(libs.androidx.runtime)
     implementation(libs.kotlinx.coroutines.core)
 
     runtimeOnly(libs.kotlinx.coroutines.android)

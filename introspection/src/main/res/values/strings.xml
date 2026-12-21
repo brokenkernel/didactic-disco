@@ -5,4 +5,13 @@
     <string name="about">About</string>
     <string name="licences">Licences</string>
     <string name="camera">Camera</string>
+    <string name="attribution_audio_playback">audio playback</string>
+    <string name="navigation_screen_home">Home</string>
+    <string name="navigation_screen_home_screen">Home Screen</string>
+    <string name="navigation_screen_debug">Debug</string>
+    <string name="navigation_screen_debug_screen">Debug Screen</string>
+    <string name="navigation_open_screen_specific_menu">Open Menu</string>
+    <string name="navigation_libraries_information">Licenses</string>
+    <string name="go_to_libraries_information">Go to Licences</string>
+    <string name="settings_recorder_settings">Recorder Settings</string>
 </resources>

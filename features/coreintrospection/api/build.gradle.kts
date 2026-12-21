@@ -35,18 +35,21 @@ android {
 }
 
 dependencies {
+    api(projects.coreinfra)
+
     implementation(enforcedPlatform(libs.androidx.compose.bom))
     implementation(enforcedPlatform(libs.kotlin.bom))
+    implementation(libs.androidx.compose.runtime)
+    implementation(libs.kotlin.parcelize.runtime)
 
     runtimeOnly(libs.androidx.datastore.core)
     runtimeOnly(libs.kotlinx.coroutines.android)
 
-    testImplementation(libs.androidx.runtime)
+    testImplementation(libs.androidx.compose.runtime)
     testImplementation(libs.junit)
 
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.monitor)
-    androidTestImplementation(libs.androidx.runtime)
     androidTestImplementation(libs.junit)
 
     androidTestRuntimeOnly(libs.androidx.loader)
