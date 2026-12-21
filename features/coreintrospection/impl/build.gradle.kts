@@ -37,16 +37,20 @@ dependencies {
     api(projects.coreinfra)
     api(projects.features.coreintrospection.api)
     api(libs.androidx.compose.runtime.android)
+    api(libs.androidx.compose.ui)
+    api(libs.androidx.foundation)
+    api(libs.androidx.foundation.layout)
     api(libs.androidx.navigation3.runtime)
 
     implementation(enforcedPlatform(libs.androidx.compose.bom))
     implementation(enforcedPlatform(libs.kotlin.bom))
+    implementation(kotlin("reflect"))
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.text)
-    implementation(libs.androidx.foundation)
-    implementation(libs.androidx.foundation.layout)
+    implementation(libs.kotlinx.coroutines.core)
 
+    runtimeOnly(libs.androidx.datastore.core)
     runtimeOnly(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)
@@ -63,4 +67,16 @@ dependencies {
     ktlintRuleset(libs.ktlintCompose)
 
     lintChecks(libs.bundles.androidLintChecks)
+}
+
+kotlin {
+    compilerOptions {
+        allWarningsAsErrors = true
+        extraWarnings = true
+    }
+    explicitApi()
+}
+
+ktlint {
+    version.set("2.0.0")
 }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_all">copy all</string>
+    <string name="build_data">Build Data</string>
+    <string name="local_config">Local Config</string>
+</resources>
