@@ -164,8 +164,9 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 
-    lintChecks(libs.androidx.lint.gradle)
-    lintChecks(libs.slack.lint.checks)
+    ktlintRuleset(libs.ktlintCompose)
+
+    lintChecks(libs.bundles.androidLintChecks)
 }
 
 ktlint {
