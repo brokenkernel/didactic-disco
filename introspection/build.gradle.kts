@@ -13,6 +13,7 @@ plugins {
     alias(libs.plugins.ktlint)
     alias(libs.plugins.aboutLibrariesAndroid)
     alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.moduleGraphAssert)
 }
 
 val keystoreProperties: Properties = Properties()
@@ -171,4 +172,15 @@ dependencies {
 
 ktlint {
     version.set("2.0.0")
+}
+
+moduleGraphAssert {
+    assertOnAnyBuild = true
+    allowed =
+        arrayOf(
+            ":.* -> :coreinfra",
+            ":.* -> :components",
+            ":.* -> :features:.*:api",
+            ":introspection -> :features:.*:impl",
+        )
 }
