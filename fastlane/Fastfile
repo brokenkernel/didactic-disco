@@ -82,8 +82,8 @@ platform :android do
         "build",
         "intermediates",
         "merged_native_libs",
-        "release",
-        "mergeReleaseNativeLibs",
+        "googleplayRelease",
+        "mergeGoogleplayReleaseNativeLibs",
         "out",
         "native_debug_symbols.zip",
       )
@@ -94,20 +94,20 @@ platform :android do
         "build",
         "intermediates",
         "merged_native_libs",
-        "release",
-        "mergeReleaseNativeLibs",
+        "googleplayRelease",
+        "mergeGoogleplayReleaseNativeLibs",
         "out",
         "lib"
       )
       # native zip includes "lib" prefix which isn't accepted.
       system("cd #{symbolsFolderPath} && zip -vr #{symbolsFilePath} .")
 #     zip(
-#       path: ENV["WHICH_APP"] + "/build/intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out/lib/",
+#       path: ENV["WHICH_APP"] + "/build/intermediates/merged_native_libs/googleplayRelease/mergeGoogleplayReleaseNativeLibs/out/lib/",
 #       include: [
 #         "arm64-v8a/*.so",
 #         "armeabi-v7a/*.so",
 #       ],
-#       output_path: ENV["WHICH_APP"] + "/build/intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out/native_debug_symbols.zip",
+#       output_path: ENV["WHICH_APP"] + "/build/intermediates/merged_native_libs/googleplayRelease/mergeGoogleplayReleaseNativeLibs/out/native_debug_symbols.zip",
 #       verbose: true,
 #     )
   end
@@ -136,13 +136,13 @@ platform :android do
   lane :playstore_validate_only do
     current_build_number = playstore_prep
     upload_to_play_store(
-      aab: ENV["WHICH_APP"] + "/build/outputs/bundle/release/app-release.aab",
+      aab: ENV["WHICH_APP"] + "/build/outputs/bundle/googleplayRelease/" + ENV["WHICH_APP"] + "-googleplay-release.aab",
       skip_upload_apk: true,
       validate_only: true,
       version_code: current_build_number,
       mapping_paths: [
-        ENV["WHICH_APP"] + "/build/outputs/mapping/release/mapping.txt",
-        ENV["WHICH_APP"] + "/build/intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out/native_debug_symbols.zip",
+        ENV["WHICH_APP"] + "/build/outputs/mapping/googleplayRelease/mapping.txt",
+        ENV["WHICH_APP"] + "/build/intermediates/merged_native_libs/googleplayRelease/mergeGoogleplayReleaseNativeLibs/out/native_debug_symbols.zip",
       ],
     )
   end
@@ -159,13 +159,13 @@ platform :android do
     UI.header "Starting deploy for #{current_build_number}"
 
     upload_to_play_store(
-      aab: ENV["WHICH_APP"] + "/build/outputs/bundle/release/app-release.aab",
+      aab: ENV["WHICH_APP"] + "/build/outputs/bundle/googleplayRelease/" + ENV["WHICH_APP"] + "-googleplay-release.aab",
       skip_upload_apk: true,
       version_code: current_build_number,
       track: "internal",
       mapping_paths: [
-        ENV["WHICH_APP"] + "/build/outputs/mapping/release/mapping.txt",
-        ENV["WHICH_APP"] + "/build/intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out/native_debug_symbols.zip",
+        ENV["WHICH_APP"] + "/build/outputs/mapping/googleplayRelease/mapping.txt",
+        ENV["WHICH_APP"] + "/build/intermediates/merged_native_libs/googleplayRelease/mergeGoogleplayReleaseNativeLibs/out/native_debug_symbols.zip",
       ],
     )
     upload_to_play_store(
@@ -207,15 +207,15 @@ platform :android do
 
     UI.header "Starting deploy for #{options[:build_number]}"
     upload_to_play_store(
-      aab: ENV["WHICH_APP"] + "/build/outputs/bundle/release/app-release.aab",
+      aab: ENV["WHICH_APP"] + "/build/outputs/bundle/googleplayRelease/" + ENV["WHICH_APP"] + "-googleplay-release.aab",
       skip_upload_apk: true,
       version_code: options[:build_number],
       track: "internal",
       sync_image_upload: true,
       skip_upload_changelogs: true, # TODO: fix this
       mapping_paths: [
-        ENV["WHICH_APP"] + "/build/outputs/mapping/release/mapping.txt",
-        ENV["WHICH_APP"] + "/build/intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out/native_debug_symbols.zip",
+        ENV["WHICH_APP"] + "/build/outputs/mapping/googleplayRelease/mapping.txt",
+        ENV["WHICH_APP"] + "/build/intermediates/merged_native_libs/googleplayRelease/mergeGoogleplayReleaseNativeLibs/out/native_debug_symbols.zip",
       ],
     )
     upload_to_play_store(
@@ -259,7 +259,7 @@ platform :android do
 #       is_prerelease: true, # ??
 #       is_draft: true, # ??
       upload_assets: [
-        ENV["WHICH_APP"] + "/build/outputs/apk/release/app-release.apk",
+        ENV["WHICH_APP"] + "/build/outputs/apk/googlePlay/release/introspection-app-release.apk",
       ]
     )
     puts lane_context[SharedValues::SET_GITHUB_RELEASE_HTML_LINK]
