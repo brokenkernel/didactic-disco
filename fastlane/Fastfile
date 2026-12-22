@@ -248,20 +248,20 @@ platform :android do
         skip_upload_images: true,
         skip_upload_screenshots: true
     )
-    set_github_release(
-      repository_name: "brokenkernel/introspection",
-      api_token: ENV["GITHUB_TOKEN"],
-      name: "Introspection Tools " + "0.0." + options[:build_number],  # TODO: get version number from gradle
-      tag_name: "fastlane-builds/androidplaystore_fully_deployment/v" + options[:build_number],
-#       description: File.read(CHANGELOG_FILE),
-#       commitish: "master",
-      is_generate_release_notes: true,
-#       is_prerelease: true, # ??
-#       is_draft: true, # ??
-      upload_assets: [
-        ENV["WHICH_APP"] + "/build/outputs/apk/googlePlay/release/introspection-app-release.apk",
-      ]
-    )
+#     set_github_release(
+#       repository_name: "brokenkernel/introspection",
+#       api_token: ENV["GITHUB_TOKEN"],
+#       name: "Introspection Tools " + "0.0." + options[:build_number],  # TODO: get version number from gradle
+#       tag_name: "fastlane-builds/androidplaystore_fully_deployment/v" + options[:build_number],
+# #       description: File.read(CHANGELOG_FILE),
+# #       commitish: "master",
+#       is_generate_release_notes: true,
+# #       is_prerelease: true, # ??
+# #       is_draft: true, # ??
+#       upload_assets: [
+#         ENV["WHICH_APP"] + "/build/outputs/apk/googlePlay/release/introspection-app-release.apk",
+#       ]
+#     )
     puts lane_context[SharedValues::SET_GITHUB_RELEASE_HTML_LINK]
     UI.header "Finished FULL deploy for #{options[:build_number]}"
   end
