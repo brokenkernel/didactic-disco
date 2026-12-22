@@ -119,7 +119,7 @@ platform :android do
         rebase: true,
       ) # only the tags, no commits
 #       ensure_git_status_clean
-#       current_build_number = increment_gradle_version
+      current_build_number = increment_gradle_version
       current_build_number # last line, return value
   end
 
