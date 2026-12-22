@@ -38,7 +38,7 @@ platform :android do
       message: "[fastlane] bump version code to " + current_build_number
     )
     add_git_tag(
-      grouping: "fastlane-builds",
+      grouping: "fastlane-builds/" + ENV["WHICH_APP"],
       includes_lane: true,
       prefix: "v",
       build_number: current_build_number
@@ -118,7 +118,7 @@ platform :android do
         only_tags: true,
         rebase: true,
       ) # only the tags, no commits
-#       ensure_git_status_clean
+      ensure_git_status_clean
       current_build_number = increment_gradle_version
       current_build_number # last line, return value
   end
@@ -126,7 +126,7 @@ platform :android do
   desc "Prepare Binary For Release"
   lane :prepare_binary do
       build_android_app(
-        task: 'bundle',
+        task: ':' + ENV["WHICH_APP"] + ':bundle',
         flavor: 'googlePlay',
         build_type: 'Release',
       )

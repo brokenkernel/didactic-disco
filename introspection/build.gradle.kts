@@ -17,14 +17,13 @@ plugins {
 
 val keystoreProperties: Properties = Properties()
 var successfulLoadProperties: Boolean = false
-//try {
+try {
     rootProject.file("introspection.keystore.properties").inputStream().use { it ->
         keystoreProperties.load(it)
     }
     successfulLoadProperties = true
-//} catch (_: IOException) {
-//    rais
-//}
+} catch (_: IOException) {
+}
 
 /**
  * Type safety for buildConfigField
@@ -56,7 +55,7 @@ android {
         applicationId = "com.brokenkernel.introspection"
         minSdk = 26
         targetSdk = 37
-        versionCode = 25
+        versionCode = 27
         versionName = "0.0.$versionCode"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
