@@ -1,0 +1,7 @@
+#!/usr/bin/env zsh
+export GITHUB_TOKEN=$(<~/Dropbox/ApplicationData/AndroidStudioKeyDatum/github.key)
+export JSON_KEY_FILE="/Users/eax/Library/CloudStorage/Dropbox/ApplicationData/AndroidStudioKeyDatum/introspection-cloud-b3ba63d9ddd5.json"
+export PACKAGE_NAME="com.brokenkernel.introspection"
+export WHICH_APP="introspection"
+export GRADLE_FILE="${WHICH_APP}/build.gradle.kts"
+bundle exec -- fastlane "$@"
