@@ -6,8 +6,11 @@
     <file name="src/main/java/com/brokenkernel/introspection/aboutapp/LibrariesTab.kt">
         <error line="13" column="14" source="standard:function-naming" />
     </file>
+    <file name="src/main/java/com/brokenkernel/introspection/navigation/ApplicationDropdownMenu.kt">
+        <error line="15" column="14" source="standard:function-naming" />
+    </file>
     <file name="src/main/java/com/brokenkernel/introspection/navigation/IntrospectionNavigationScaffold.kt">
-        <error line="29" column="14" source="standard:function-naming" />
+        <error line="36" column="14" source="standard:function-naming" />
     </file>
     <file name="src/main/java/com/brokenkernel/introspection/ui/theme/Theme.kt">
         <error line="37" column="14" source="standard:function-naming" />

@@ -13,16 +13,23 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.result.rememberResultEventBus
 import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.brokenkernel.didacticdisco.components.SimpleIconButton
 import com.brokenkernel.didacticdisco.coreintrospection.impl.introspectioknScreensEntryBuilder
+import com.brokenkernel.introspection.R
 import com.brokenkernel.introspection.aboutapp.appInfoScreensEntryBuilder
 
 @Composable
@@ -46,20 +53,20 @@ internal fun IntrospectionScaffold(modifier: Modifier = Modifier) {
                     Text(stringResource(NavigableScreens.byRoute(navigator.current()).titleResource))
                 },
                 actions = {
-//                    var isDropdownMenuExpanded: Boolean by remember { mutableStateOf(false) }
-//                    SimpleIconButton(
-//                        onClick = { isDropdownMenuExpanded = !isDropdownMenuExpanded },
-//                        icon =
-//                            ImageVector.vectorResource(
-//                                R.drawable.more_vert_24dp_1f1f1f_fill0_wght400_grad0_opsz24,
-//                            ),
-//                        contentDescription = stringResource(R.string.navigation_open_screen_specific_menu),
-//                    )
-//                    ApplicationDropdownMenu(
-//                        isDropdownMenuExpanded,
-//                        onDismissRequest = { isDropdownMenuExpanded = false },
-//                        goTo = navigator::goTo,
-//                    )
+                    var isDropdownMenuExpanded: Boolean by remember { mutableStateOf(false) }
+                    SimpleIconButton(
+                        onClick = { isDropdownMenuExpanded = !isDropdownMenuExpanded },
+                        icon =
+                            ImageVector.vectorResource(
+                                R.drawable.more_vert_24dp_1f1f1f_fill0_wght400_grad0_opsz24,
+                            ),
+                        contentDescription = stringResource(R.string.navigation_open_screen_specific_menu),
+                    )
+                    ApplicationDropdownMenu(
+                        isDropdownMenuExpanded,
+                        onDismissRequest = { isDropdownMenuExpanded = false },
+                        goTo = navigator::goTo,
+                    )
                 },
             )
         },

@@ -226,17 +226,6 @@
 
     <issue
         id="UnusedResources"
-        message="The resource `R.string.navigation_open_screen_specific_menu` appears to be unused"
-        errorLine1="    &lt;string name=&quot;navigation_open_screen_specific_menu&quot;>Open Menu&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="13"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
         message="The resource `R.string.settings_recorder_settings` appears to be unused"
         errorLine1="    &lt;string name=&quot;settings_recorder_settings&quot;>Recorder Settings&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
