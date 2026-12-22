@@ -118,19 +118,13 @@ platform :android do
         only_tags: true,
         rebase: true,
       ) # only the tags, no commits
-      ensure_git_status_clean
-      current_build_number = increment_gradle_version
+#       ensure_git_status_clean
+#       current_build_number = increment_gradle_version
       current_build_number # last line, return value
   end
 
   desc "Prepare Binary For Release"
   lane :prepare_binary do
-      build_android_app(
-        task: 'assemble',
-        flavor: 'googlePlay',
-        build_type: 'Release',
-      )
-
       build_android_app(
         task: 'bundle',
         flavor: 'googlePlay',
