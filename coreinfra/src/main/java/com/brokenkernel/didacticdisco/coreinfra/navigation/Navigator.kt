@@ -1,4 +1,4 @@
-package com.brokenkernel.didacticdisco.navigation
+package com.brokenkernel.didacticdisco.coreinfra.navigation
 
 import android.os.Parcelable
 import android.util.Log
@@ -10,7 +10,6 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import com.brokenkernel.didacticdisco.coreinfra.BackStack
 import com.brokenkernel.didacticdisco.coreinfra.DidacticDiscoRoute
 import com.brokenkernel.didacticdisco.coreinfra.TAG
-import com.brokenkernel.didacticdisco.homescreen.api.HomeScreenNavgiationKey
 
 @Composable
 private fun <T : Parcelable> rememberParcelableBackStack(vararg elements: T): SnapshotStateList<T> =
@@ -18,7 +17,7 @@ private fun <T : Parcelable> rememberParcelableBackStack(vararg elements: T): Sn
         mutableStateListOf(*elements)
     }
 
-public class DidacticDiscoNavigator internal constructor(
+public class Navigator internal constructor(
     backStack: BackStack,
 ) {
     // Needs to be public because NavDisplay directly observes it.
@@ -34,12 +33,12 @@ public class DidacticDiscoNavigator internal constructor(
 
     public fun current(): DidacticDiscoRoute = backstack.last()
 
-    internal object Factory {
+    public object Factory {
         @Composable
-        internal fun create(): DidacticDiscoNavigator {
+        public fun create(initial: DidacticDiscoRoute): Navigator {
             val backstack: BackStack =
                 rememberParcelableBackStack(
-                    HomeScreenNavgiationKey,
+                    initial,
                 )
             LaunchedEffect(backstack.toList()) {
                 if (Log.isLoggable(TAG, Log.DEBUG)) {
@@ -47,7 +46,7 @@ public class DidacticDiscoNavigator internal constructor(
                 }
             }
 
-            return DidacticDiscoNavigator(backstack)
+            return Navigator(backstack)
         }
     }
 }

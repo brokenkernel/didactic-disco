@@ -30,7 +30,9 @@ import androidx.navigation3.ui.NavDisplay
 import com.brokenkernel.didacticdisco.R
 import com.brokenkernel.didacticdisco.appinfo.appInfoScreensEntryBuilder
 import com.brokenkernel.didacticdisco.components.SimpleIconButton
+import com.brokenkernel.didacticdisco.coreinfra.navigation.Navigator
 import com.brokenkernel.didacticdisco.debug.impl.debugScreenEntryBuilder
+import com.brokenkernel.didacticdisco.homescreen.api.HomeScreenNavgiationKey
 import com.brokenkernel.didacticdisco.homescreen.impl.homeScreenEntryBuilder
 import com.brokenkernel.didacticdisco.recorder.impl.recorderEntryBuilder
 import com.brokenkernel.didacticdisco.spectrogram.impl.spectrogramEntryBuilder
@@ -40,7 +42,7 @@ import com.brokenkernel.improvtools.application.presentation.view.ApplicationDro
 internal fun DidacticDiscoScaffold(modifier: Modifier = Modifier) {
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val navigator = DidacticDiscoNavigator.Factory.create()
+    val navigator = Navigator.Factory.create(HomeScreenNavgiationKey)
     Scaffold(
         modifier = modifier.fillMaxSize(),
         snackbarHost = {

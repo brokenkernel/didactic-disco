@@ -35,6 +35,7 @@ dependencies {
     implementation(enforcedPlatform(libs.kotlin.bom))
     implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.runtime.saveable)
     implementation(libs.kotlinx.coroutines.core)
 
     runtimeOnly(libs.kotlinx.coroutines.android)

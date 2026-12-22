@@ -28,7 +28,9 @@ import androidx.navigation3.runtime.result.rememberResultEventBus
 import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.brokenkernel.didacticdisco.components.SimpleIconButton
+import com.brokenkernel.didacticdisco.coreinfra.navigation.Navigator
 import com.brokenkernel.didacticdisco.coreintrospection.impl.introspectioknScreensEntryBuilder
+import com.brokenkernel.didadticdisco.coreintrospection.api.BuildInfoScreenNavigationKey
 import com.brokenkernel.introspection.R
 import com.brokenkernel.introspection.aboutapp.appInfoScreensEntryBuilder
 
@@ -36,7 +38,7 @@ import com.brokenkernel.introspection.aboutapp.appInfoScreensEntryBuilder
 internal fun IntrospectionScaffold(modifier: Modifier = Modifier) {
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val navigator = IntrospectionNavigator.Factory.create()
+    val navigator = Navigator.Factory.create(BuildInfoScreenNavigationKey)
     Scaffold(
         modifier = modifier.fillMaxSize(),
         snackbarHost = {
