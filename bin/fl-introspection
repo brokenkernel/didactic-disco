@@ -4,4 +4,4 @@ export JSON_KEY_FILE="/Users/eax/Library/CloudStorage/Dropbox/ApplicationData/An
 export PACKAGE_NAME="com.brokenkernel.introspection"
 export WHICH_APP="introspection"
 export GRADLE_FILE="${WHICH_APP}/build.gradle.kts"
-bundle exec -- fastlane "$@"
+bundle exec -- fastlane --verbose "$@"
