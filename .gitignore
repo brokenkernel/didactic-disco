@@ -16,4 +16,4 @@ local.properties
 .kotlin
 fastlane/README.md
 fastlane/report.xml
-keystore.properties
+*.keystore.properties
