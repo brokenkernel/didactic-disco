@@ -1,4 +1,3 @@
-import dev.iurysouza.modulegraph.LinkText
 import nl.littlerobots.vcu.plugin.resolver.VersionSelectors
 import nl.littlerobots.vcu.plugin.versionSelector
 
@@ -27,6 +26,7 @@ plugins {
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.jetbrains.kotlin.jvm) apply false
     alias(libs.plugins.detekt)
+    alias(libs.plugins.moduleGraphAssert)
 }
 
 dependencyAnalysis {
@@ -86,4 +86,16 @@ moduleGraphConfig {
     nestingEnabled = true
 //    linkText = LinkText.CONFIGURATION
     includeIsolatedModules = true
+}
+
+moduleGraphAssert {
+    assertOnAnyBuild = true
+    allowed =
+        arrayOf(
+            ":.* -> :coreinfra",
+            ":.* -> :components",
+            ":.* -> :features:.*:api",
+            ":app -> :features:.*:impl",
+            ":introspection -> :features:.*:impl",
+        )
 }

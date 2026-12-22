@@ -181,14 +181,3 @@ kotlin {
 ktlint {
     version.set("2.0.0")
 }
-
-moduleGraphAssert {
-    assertOnAnyBuild = true
-    allowed =
-        arrayOf(
-            ":.* -> :coreinfra",
-            ":.* -> :components",
-            ":.* -> :features:.*:api",
-            ":app -> :features:.*:impl",
-        )
-}
