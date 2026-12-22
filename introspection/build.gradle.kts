@@ -92,7 +92,7 @@ android {
     productFlavors {
         create("googleplay") {
             dimension = "appStore"
-            applicationIdSuffix = ".googleplay"
+//            applicationIdSuffix = ".googleplay"
             versionNameSuffix = "-googleplay"
             isDefault = true
         }
