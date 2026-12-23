@@ -12,15 +12,18 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.navigation3.runtime.NavEntry
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.brokenkernel.didacticdisco.coreinfra.DidacticDiscoRoute
+import com.brokenkernel.didacticdisco.coreinfra.navigation.Navigator
 import com.eitanadler.arkhamcalcredux2.ArkhamCalcHelpTab
 import com.eitanadler.arkhamcalcredux2.ArkhamDropdown
-import com.eitanadler.arkhamcalcredux2.ArkhamNavigationKey
 import com.eitanadler.arkhamcalcredux2.CalculatorUXScreen
 import com.eitanadler.arkhamcalcredux2.HelpScreen
 import com.eitanadler.arkhamcalcredux2.LibrariesScreen
@@ -29,50 +32,54 @@ import com.eitanadler.arkhamcalcredux2.MainArkhamTab
 import com.eitanadler.arkhamcalcredux2.R
 import com.eitanadler.arkhamcalcredux2.ui.theme.ArkhamCalcReduxTheme
 
+
+private fun EntryProviderScope<DidacticDiscoRoute>.arkhamCalcEntriesBuilder(
+    navigator: Navigator,
+) {
+    entry<CalculatorUXScreen> {
+        MainArkhamTab(
+            goToHelpScreen = { topic ->
+                navigator.goTo(HelpScreen(topic))
+            },
+        )
+    }
+
+    entry<HelpScreen> { key ->
+        ArkhamCalcHelpTab(specificTopic = key.topic)
+    }
+
+    entry<LibrariesScreen> {
+        LibrariesTab()
+    }
+}
+
 @Composable
 internal fun ArkhamCalcOuterScaffold(modifier: Modifier = Modifier) {
-    val backStack = remember { mutableStateListOf<ArkhamNavigationKey>(CalculatorUXScreen) }
+    val navigator = Navigator.Factory.create(CalculatorUXScreen)
     ArkhamCalcScaffold(
-        goTo = { place: ArkhamNavigationKey ->
-            backStack.add(place)
+        goTo = { place: DidacticDiscoRoute ->
+            navigator.goTo(place)
         },
         modifier = modifier,
     ) {
         NavDisplay(
-            backStack = backStack,
-            onBack = { backStack.removeLastOrNull() },
-            entryProvider = { key ->
-                when (key) {
-                    is CalculatorUXScreen -> {
-                        NavEntry(key) {
-                            MainArkhamTab(
-                                goToHelpScreen = { topic ->
-                                    backStack.add(HelpScreen(topic))
-                                },
-                            )
-                        }
-                    }
-
-                    is HelpScreen -> {
-                        NavEntry(key) {
-                            ArkhamCalcHelpTab(specificTopic = key.topic)
-                        }
-                    }
-
-                    LibrariesScreen -> {
-                        NavEntry(key) {
-                            LibrariesTab()
-                        }
-                    }
-                }
-            },
+            backStack = navigator.backstack,
+            onBack = { navigator.goBack() },
+            entryDecorators =
+                listOf(
+                    rememberSaveableStateHolderNavEntryDecorator(),
+                    rememberViewModelStoreNavEntryDecorator(),
+                ),
+            entryProvider = entryProvider {
+                arkhamCalcEntriesBuilder(navigator)
+            }
         )
     }
 }
 
 @Composable
 internal fun ArkhamCalcScaffold(
-    goTo: (ArkhamNavigationKey) -> Unit,
+    goTo: (DidacticDiscoRoute) -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable (Modifier) -> Unit,
 ) {

@@ -14,10 +14,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import com.brokenkernel.didacticdisco.coreinfra.DidacticDiscoRoute
 
 @Composable
 internal fun ArkhamDropdown(
-    goTo: (ArkhamNavigationKey) -> Unit,
+    goTo: (DidacticDiscoRoute) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var expanded by remember { mutableStateOf(false) }
