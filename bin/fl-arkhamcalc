@@ -1,0 +1,7 @@
+#!/usr/bin/env zsh
+export GITHUB_TOKEN=$(<~/Dropbox/ApplicationData/AndroidStudioKeyDatum/github.key)
+export JSON_KEY_FILE="/Users/eax/Library/CloudStorage/Dropbox/ApplicationData/AndroidStudioKeyDatum/arkhamcalcredux-4f0862885faf.json"
+export PACKAGE_NAME="com.eitanadler.arkhamcalcredux2"
+export WHICH_APP="arkhamcalcredux2"
+export GRADLE_FILE="${WHICH_APP}/build.gradle.kts"
+bundle exec -- fastlane "$@"
