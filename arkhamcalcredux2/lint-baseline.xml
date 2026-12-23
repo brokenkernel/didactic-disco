@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.5.3" type="baseline" client="gradle" dependencies="true" name="AGP (9.5.3)" variant="all" version="9.5.3">
+
+    <issue
+        id="DeprecatedCall"
+        message="androidx.compose.material3.SliderKt.Slider is deprecated; consider using an alternative."
+        errorLine1="                Slider("
+        errorLine2="                ^">
+        <location
+            file="src/main/java/com/eitanadler/arkhamcalcredux2/MainArkhamTab.kt"
+            line="144"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="DeprecatedCall"
+        message="androidx.compose.material3.SliderKt.Slider is deprecated; consider using an alternative."
+        errorLine1="                Slider("
+        errorLine2="                ^">
+        <location
+            file="src/main/java/com/eitanadler/arkhamcalcredux2/MainArkhamTab.kt"
+            line="175"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="DeprecatedCall"
+        message="androidx.compose.material3.SliderKt.Slider is deprecated; consider using an alternative."
+        errorLine1="                Slider("
+        errorLine2="                ^">
+        <location
+            file="src/main/java/com/eitanadler/arkhamcalcredux2/MainArkhamTab.kt"
+            line="206"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.purple_200` appears to be unused"
+        errorLine1="    &lt;color name=&quot;purple_200&quot;>#FFBB86FC&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="3"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.purple_500` appears to be unused"
+        errorLine1="    &lt;color name=&quot;purple_500&quot;>#FF6200EE&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="4"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.purple_700` appears to be unused"
+        errorLine1="    &lt;color name=&quot;purple_700&quot;>#FF3700B3&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="5"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.teal_200` appears to be unused"
+        errorLine1="    &lt;color name=&quot;teal_200&quot;>#FF03DAC5&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="6"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.teal_700` appears to be unused"
+        errorLine1="    &lt;color name=&quot;teal_700&quot;>#FF018786&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="7"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.black` appears to be unused"
+        errorLine1="    &lt;color name=&quot;black&quot;>#FF000000&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="8"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.white` appears to be unused"
+        errorLine1="    &lt;color name=&quot;white&quot;>#FFFFFFFF&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="9"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.ic_launcher_background` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/ic_launcher_background.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.ic_launcher_foreground` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/ic_launcher_foreground.xml"
+            line="1"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="IconDipSize"
+        message="The image `icon.webp` varies significantly in its density-independent (dip) size across the various density versions: mipmap-hdpi/icon.webp: 32x32 dp (48x48 px), mipmap-mdpi/icon.webp: 48x48 dp (48x48 px)">
+        <location
+            file="src/main/res/mipmap-hdpi/icon.webp"/>
+        <location
+            file="src/main/res/mipmap-mdpi/icon.webp"/>
+    </issue>
+
+    <issue
+        id="IconDuplicatesConfig"
+        message="The `icon.webp` icon has identical contents in the following configuration folders: mipmap-hdpi, mipmap-mdpi">
+        <location
+            file="src/main/res/mipmap-mdpi/icon.webp"/>
+        <location
+            file="src/main/res/mipmap-hdpi/icon.webp"/>
+    </issue>
+
+    <issue
+        id="IconExpectedSize"
+        message="Incorrect icon size for `mipmap-hdpi/icon.webp`: expected 72x72, but was 48x48">
+        <location
+            file="src/main/res/mipmap-hdpi/icon.webp"/>
+    </issue>
+
+    <issue
+        id="ComposeCompositionLocalUsage"
+        message="`CompositionLocal`s are implicit dependencies and creating new ones should be avoided.&#xA;&#xA;See https://slackhq.github.io/compose-lints/rules/#compositionlocals for more information."
+        errorLine1="internal val LocalDiceChanceColoursPalette = staticCompositionLocalOf { DiceChanceColoursPalette() }"
+        errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/eitanadler/arkhamcalcredux2/ui/theme/Theme.kt"
+            line="25"
+            column="1"/>
+    </issue>
+
+</issues>

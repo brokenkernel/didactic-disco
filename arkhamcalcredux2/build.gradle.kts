@@ -50,8 +50,8 @@ android {
         applicationId = "com.eitanadler.arkhamcalcredux2"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 38
+        versionName = "10.$versionCode"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

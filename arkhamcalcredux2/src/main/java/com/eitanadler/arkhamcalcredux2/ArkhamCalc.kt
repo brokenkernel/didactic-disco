@@ -20,7 +20,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-// import com.eitanadler.arkhamcalcredux2.ux.ArkhamCalcOuterScaffold
+import com.eitanadler.arkhamcalcredux2.ux.ArkhamCalcOuterScaffold
 
 public class ArkhamCalc : ComponentActivity() {
     public override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,7 +28,7 @@ public class ArkhamCalc : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-//            ArkhamCalcOuterScaffold()
+            ArkhamCalcOuterScaffold()
         }
     }
 }

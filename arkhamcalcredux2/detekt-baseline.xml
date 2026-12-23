@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CascadingCallWrapping:MainArkhamTab.kt:combinedClickable( onClick = { if (option != InvestigatorOption.NORMAL) { isRerollOnesChecked = false isRerollOnesEnabled = false } else { isRerollOnesEnabled = true } onInvestigatorOptionSelected(option) }, onLongClick = { goToHelpScreen(option.helpLabel) }, )</ID>
+    <ID>CascadingCallWrapping:MainArkhamTab.kt:combinedClickable( onClick = { onBlessOptionSelected(option) }, onLongClick = { goToHelpScreen("Blessed / Cursed") }, )</ID>
+    <ID>ClassOrdering:Calculator.kt:Calculator$private val probMandyReroll: Double get() { var probSuccessMandy = 0.0 for (sixSuccesses in 0..&lt;mTough) { val probExactSixes: Double = getProbExactSuccess( mDice, sixSuccesses, probSix, ) val sixSuccessValue = if (mIsShotgun) 2 * sixSuccesses else sixSuccesses var nonSixSuccesses = 0 while (nonSixSuccesses + sixSuccessValue &lt; mTough) { val probFirstRoll: Double = probExactSixes * getProbExactSuccess( mDice - sixSuccesses, nonSixSuccesses, this.probSuccessWithoutSix, ) probSuccessMandy += probFirstRoll * baseCalc( mDice - sixSuccesses - nonSixSuccesses, mTough - sixSuccessValue - nonSixSuccesses, ) nonSixSuccesses++ } } return probSuccessMandy }</ID>
+    <ID>ClassOrdering:Calculator.kt:Calculator$private val probOneSuccess: Double get() { val denominator = 6.0 var numerator = 2.0 // without any perks, prob of success is 2/6 (rolling a 5 or rolling a 6) if (mBlessStatus == BlessOption.BLESSED) { numerator++ } else if (mBlessStatus == BlessOption.CURSED) { numerator-- } if (mIsAddOne) { numerator++ } return numerator / denominator }</ID>
+    <ID>ClassOrdering:Calculator.kt:Calculator$private val probOneWithoutSuccesses: Double get() { val numerator = 1.0 var denominator = when (mBlessStatus) { BlessOption.BLESSED -> 3.0 BlessOption.CURSED -> 5.0 else -> 4.0 // without any perks, prob of one without success is 1/4 (1, 2, 3, 4) } if (mIsAddOne) { denominator-- } return numerator / denominator }</ID>
+    <ID>ClassOrdering:Calculator.kt:Calculator$private val probSuccessWithoutSix: Double get() = (this.probOneSuccess - probSix) * 6 / 5</ID>
+    <ID>CompositionLocalAllowlist:Theme.kt:internal val LocalDiceChanceColoursPalette = staticCompositionLocalOf { DiceChanceColoursPalette() }</ID>
+    <ID>DataClassContainsFunctions:Calculator.kt:Calculator$fun calculate: Double</ID>
+    <ID>DataClassContainsFunctions:Calculator.kt:Calculator$private fun baseCalc: Double</ID>
+    <ID>DataClassContainsFunctions:Calculator.kt:Calculator$private fun getProbRerollOnes: Double</ID>
+    <ID>DataClassContainsFunctions:Calculator.kt:Calculator$private fun handleIsShotgun: Double</ID>
+    <ID>EndOfSentenceFormat:Calculator.kt:Calculator$* Calculate probability of success given all calculator properties</ID>
+    <ID>MatchingDeclarationName:Theme.kt:DiceChanceColoursPalette</ID>
+    <ID>SpacingAfterPackageAndImports:MainArkhamTab.kt: </ID>
+    <ID>StringLiteralDuplication:MainArkhamTab.kt:"Blessed / Cursed"</ID>
+    <ID>StringLiteralDuplication:MainArkhamTab.kt:"Dice / Difficulty"</ID>
+    <ID>StringLiteralDuplication:MainArkhamTab.kt:"Investigator"</ID>
+    <ID>StringLiteralDuplication:MainArkhamTab.kt:"Skills &amp; Weapons"</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>
