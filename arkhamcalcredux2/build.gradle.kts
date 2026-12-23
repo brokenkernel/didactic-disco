@@ -165,11 +165,19 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.kotlin.parcelize.runtime)
 
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.hamcrest.core)
     testImplementation(libs.junit)
 
     androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.tools.fastlane.screengrab)
+
+    androidTestRuntimeOnly(libs.androidx.espresso.core)
+    androidTestRuntimeOnly(libs.androidx.runner)
+
 
     detektPlugins(libs.bundles.detektLintPlugins)
 
