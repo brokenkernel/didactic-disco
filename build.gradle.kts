@@ -77,6 +77,7 @@ doctor {
     javaHome {
         ensureJavaHomeMatches = false
     }
+    allowBuildingAllAndroidAppsSimultaneously = true
 }
 
 moduleGraphConfig {
@@ -96,6 +97,7 @@ moduleGraphAssert {
             ":.* -> :components",
             ":.* -> :features:.*:api",
             ":app -> :features:.*:impl",
+            ":arkhamcalcredux2 -> :features:.*:impl",
             ":introspection -> :features:.*:impl",
         )
 }

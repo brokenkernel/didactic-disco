@@ -1,0 +1,63 @@
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.sortDependencies)
+    alias(libs.plugins.dependencyAnalysis)
+    alias(libs.plugins.ktlint)
+    alias(libs.plugins.detekt)
+    alias(libs.plugins.dokka)
+    alias(libs.plugins.kotlin.parcelize)
+    kotlin("plugin.power-assert") version libs.versions.kotlin.get()
+}
+
+android {
+    namespace = "com.brokenkernel.arcanhamcalc.impl"
+    compileSdk {
+        version =
+            release(37) {
+                minorApiLevel = 2
+            }
+    }
+
+    defaultConfig {
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+    lint {
+        lintConfig = rootProject.file("config/lint.xml")
+        baseline = file("lint-baseline.xml")
+        checkDependencies = true
+        warningsAsErrors = true
+    }
+}
+
+dependencies {
+    implementation(projects.features.arkhamcalc.api)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.core.ktx)
+
+    testImplementation(libs.junit)
+
+    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.junit)
+
+    detektPlugins(libs.bundles.detektLintPlugins)
+
+    ktlintRuleset(libs.ktlintCompose)
+
+    lintChecks(libs.bundles.androidLintChecks)
+}
+
+kotlin {
+    compilerOptions {
+        allWarningsAsErrors = true
+        extraWarnings = true
+    }
+    explicitApi()
+}
+
+ktlint {
+    version.set("2.0.0")
+}
