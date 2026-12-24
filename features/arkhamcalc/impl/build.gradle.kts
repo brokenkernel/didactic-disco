@@ -35,13 +35,19 @@ android {
 
 dependencies {
     implementation(projects.features.arkhamcalc.api)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core)
+
+    runtimeOnly(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)
 
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.monitor)
+    androidTestImplementation(libs.junit)
+
+    androidTestRuntimeOnly(libs.androidx.loader)
+    androidTestRuntimeOnly(libs.androidx.runner)
 
     detektPlugins(libs.bundles.detektLintPlugins)
 

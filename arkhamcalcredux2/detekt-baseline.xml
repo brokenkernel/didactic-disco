@@ -20,6 +20,5 @@
     <ID>StringLiteralDuplication:MainArkhamTab.kt:"Dice / Difficulty"</ID>
     <ID>StringLiteralDuplication:MainArkhamTab.kt:"Investigator"</ID>
     <ID>StringLiteralDuplication:MainArkhamTab.kt:"Skills &amp; Weapons"</ID>
-    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
   </CurrentIssues>
 </SmellBaseline>
