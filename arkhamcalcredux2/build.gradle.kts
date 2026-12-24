@@ -178,7 +178,6 @@ dependencies {
     androidTestRuntimeOnly(libs.androidx.espresso.core)
     androidTestRuntimeOnly(libs.androidx.runner)
 
-
     detektPlugins(libs.bundles.detektLintPlugins)
 
     ktlintRuleset(libs.ktlintCompose)

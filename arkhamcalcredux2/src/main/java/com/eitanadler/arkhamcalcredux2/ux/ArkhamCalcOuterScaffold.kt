@@ -32,10 +32,7 @@ import com.eitanadler.arkhamcalcredux2.MainArkhamTab
 import com.eitanadler.arkhamcalcredux2.R
 import com.eitanadler.arkhamcalcredux2.ui.theme.ArkhamCalcReduxTheme
 
-
-private fun EntryProviderScope<DidacticDiscoRoute>.arkhamCalcEntriesBuilder(
-    navigator: Navigator,
-) {
+private fun EntryProviderScope<DidacticDiscoRoute>.arkhamCalcEntriesBuilder(navigator: Navigator) {
     entry<CalculatorUXScreen> {
         MainArkhamTab(
             goToHelpScreen = { topic ->
@@ -70,9 +67,10 @@ internal fun ArkhamCalcOuterScaffold(modifier: Modifier = Modifier) {
                     rememberSaveableStateHolderNavEntryDecorator(),
                     rememberViewModelStoreNavEntryDecorator(),
                 ),
-            entryProvider = entryProvider {
-                arkhamCalcEntriesBuilder(navigator)
-            }
+            entryProvider =
+                entryProvider {
+                    arkhamCalcEntriesBuilder(navigator)
+                },
         )
     }
 }

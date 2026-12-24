@@ -18,13 +18,15 @@ package com.eitanadler.arkhamcalcredux2
 
 import com.eitanadler.arkhamcalcredux2.game.BlessOption
 import com.eitanadler.arkhamcalcredux2.game.InvestigatorOption
-import java.util.Random
 import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
+import java.util.Random
 
 class TestCalculator {
     private lateinit var random: Random
+    private val randomDieValue: Int
+        get() = random.nextInt(6) + 1
 
     @Before
     fun setUp() {
@@ -1267,11 +1269,8 @@ class TestCalculator {
         Assert.assertEquals(percentageWins, calculator.calculate(), EPS)
     }
 
-    private val randomDieValue: Int
-        get() = random.nextInt(6) + 1
-
     companion object {
-        private const val NUMBER_ITERATIONS = 10000000
+        private const val NUMBER_ITERATIONS = 10_000_000
         private const val EPS = 0.001
     }
 }
