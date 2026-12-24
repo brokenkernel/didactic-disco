@@ -46,8 +46,8 @@ internal fun MainArkhamTab(
     goToHelpScreen: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val (selectedBlessOption, onBlessOptionSelected) = remember { mutableStateOf(BlessOption.NORMAL) }
-    val (selectedInvestigatorOption, onInvestigatorOptionSelected) =
+    val [selectedBlessOption, onBlessOptionSelected] = remember { mutableStateOf(BlessOption.NORMAL) }
+    val [selectedInvestigatorOption, onInvestigatorOptionSelected] =
         remember {
             mutableStateOf(
                 InvestigatorOption.NORMAL,
