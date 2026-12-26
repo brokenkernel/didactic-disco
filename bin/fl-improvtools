@@ -1,0 +1,7 @@
+#!/usr/bin/env zsh
+export GITHUB_TOKEN=$(<~/Dropbox/ApplicationData/AndroidStudioKeyDatum/github.key)
+export JSON_KEY_FILE="/Users/eax/Library/CloudStorage/Dropbox/ApplicationData/AndroidStudioKeyDatum/improv-tools-cloud-b86efebf0ac2.json"
+export PACKAGE_NAME="com.brokenkernel.improvtools"
+export WHICH_APP="improvtools"
+export GRADLE_FILE="${WHICH_APP}/build.gradle.kts"
+bundle exec -- fastlane "$@"
