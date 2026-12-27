@@ -10,6 +10,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.sortDependencies)
+    alias(libs.plugins.stability.analyzer)
     alias(libs.plugins.ktlint)
     alias(libs.plugins.aboutLibrariesAndroid)
     alias(libs.plugins.kotlin.parcelize)
@@ -172,4 +173,10 @@ dependencies {
 
 ktlint {
     version.set("2.0.0")
+}
+
+composeStabilityAnalyzer {
+    traceAll {
+        enabled = true
+    }
 }

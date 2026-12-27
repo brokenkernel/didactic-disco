@@ -17,6 +17,7 @@ plugins {
     alias(libs.plugins.ktlint) apply false
     alias(libs.plugins.protobuf) apply false
     alias(libs.plugins.sortDependencies) apply false
+    alias(libs.plugins.stability.analyzer) apply false
     alias(libs.plugins.dokka)
     alias(libs.plugins.versionCatalogUpdate)
     alias(libs.plugins.kotlin.parcelize) apply false

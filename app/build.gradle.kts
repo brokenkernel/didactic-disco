@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.sortDependencies)
+    alias(libs.plugins.stability.analyzer)
     alias(libs.plugins.dependencyAnalysis)
     alias(libs.plugins.ktlint)
     id("org.jetbrains.dokka")
@@ -179,4 +180,10 @@ kotlin {
 
 ktlint {
     version.set("2.0.0")
+}
+
+composeStabilityAnalyzer {
+    traceAll {
+        enabled = true
+    }
 }
